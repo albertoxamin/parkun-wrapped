@@ -1,7 +1,7 @@
 # Single Worker deployment: serves the static site and the results proxy.
 # Cloudflare's Git integration runs `npx wrangler deploy` from the repo root,
 # so this file is the only configuration needed.
-name = "parkrun-wrapped"
+name = "parkun-wrapped"
 main = "worker.js"
 compatibility_date = "2026-12-15"
 
