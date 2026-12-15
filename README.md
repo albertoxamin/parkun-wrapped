@@ -28,7 +28,7 @@ npx wrangler deploy --config proxy/wrangler.toml
 
 Then paste the Worker URL into **Advanced options → Results proxy URL** on the site. The standalone Worker and the built-in endpoint share `proxy/handler.js`, so they behave identically. The handler only allows HTTPS requests to parkrun domains and cannot be used as an open proxy.
 
-Both fit the free Cloudflare plan: 100,000 requests/day and no charge for outbound fetches. The proxy sends a normal browser User-Agent, which parkrun needs to serve results. If parkrun ever shows a human-verification page, use the offline option below.
+Both fit the free Cloudflare plan: 100,000 requests/day and no charge for outbound fetches. The proxy sends a normal browser User-Agent, which parkrun needs to serve results. Parkrun currently blocks Cloudflare egress IPs with HTTP 450 / Web Services Error 42, so live lookup from a Workers deployment will show a clear error. Use the offline option below for reliable results until parkrun allows Cloudflare again.
 
 ## Deploy to GitHub Pages
 

@@ -56,7 +56,10 @@
       const target = t.includes("{url}") ? t.replace("{url}", encoded) : t + encoded;
       try {
         const res = await fetch(target, { cache: "no-store" });
-        if (!res.ok) throw new Error(`proxy returned ${res.status}`);
+        if (!res.ok) {
+          const detail = (await res.text()).trim();
+          throw new Error(detail && detail.length < 300 ? detail : `proxy returned ${res.status}`);
+        }
         const text = await res.text();
         if (!text || !/<table/i.test(text)) throw new Error("no results table in response");
         return text;

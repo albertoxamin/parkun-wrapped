@@ -52,6 +52,11 @@ export default {
       if (/confirm you are human|security check/i.test(body)) {
         return text("parkrun asked for a human verification. Use the offline paste option instead.", 502, request);
       }
+      // parkrun blocks Cloudflare's egress IPs with HTTP 450 / Web Services Error 42.
+      // Give the user an actionable message rather than the raw upstream error.
+      if (upstream.status === 450 || /Web Services Error 42/i.test(body)) {
+        return text("parkrun is blocking requests from Cloudflare. Use the offline paste option under Advanced options instead.", 502, request);
+      }
 
       return new Response(body, {
         status: upstream.status,
