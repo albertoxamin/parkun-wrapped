@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See your parkrun year as a story. Enter your barcode number and relive your Saturday 5Ks.">
+  <title>5K Wrapped | Your parkrun year in a story</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='32' y='45' font-family='system-ui' font-size='36' font-weight='900' text-anchor='middle' fill='%23c6f432'%3E5K%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <p class="badge">5K <span>Wrapped</span></p>
+      <h1>Your year of Saturday mornings, told back to you.</h1>
+      <p class="intro">Enter your parkrun barcode number and we'll turn your results into a story: streaks, PBs, favourite courses and your very own runner type. Nothing is stored or uploaded by us.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="find-heading">
+      <h2 id="find-heading" class="panel-title">Find my parkrun</h2>
+      <form id="find-form" novalidate>
+        <div class="field">
+          <label for="barcode">Barcode number</label>
+          <input id="barcode" name="barcode" inputmode="numeric" autocomplete="off" placeholder="A1234567" aria-describedby="barcode-hint" required>
+          <p id="barcode-hint" class="hint">The number on your parkrun barcode, for example A1234567.</p>
+        </div>
+
+        <div class="field">
+          <label for="country">Where do you parkrun?</label>
+          <select id="country" name="country"></select>
+        </div>
+
+        <p id="error" class="error" role="alert" aria-live="polite"></p>
+
+        <button type="submit" id="go" class="go">Show my Wrapped <span aria-hidden="true">→</span></button>
+      </form>
+
+      <details class="advanced">
+        <summary>Advanced options</summary>
+        <div class="field">
+          <label for="proxy">Results proxy URL</label>
+          <input id="proxy" name="proxy" type="url" placeholder="https://your-proxy.example/?url=" aria-describedby="proxy-hint">
+          <p id="proxy-hint" class="hint">parkrun does not allow browser pages to read its results directly, so requests go through a proxy. If this site is hosted on Cloudflare Pages, the built-in proxy works with no setup. Elsewhere you can paste a proxy URL here (ending in <code>?url=</code>, or use <code>{url}</code> as a placeholder), or use the offline option below.</p>
+        </div>
+        <div class="field">
+          <label for="htmlfile">Or paste your results page</label>
+          <input id="htmlfile" name="htmlfile" type="file" accept="text/html,.html,.htm">
+          <p class="hint">Save your own <code>parkrunner/…/all/</code> page and pick it here. This runs fully offline in your browser and makes no network request.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="status" id="status" hidden aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="status-text">Loading your results…</p>
+    </section>
+
+    <section id="result" class="result" hidden>
+      <div class="result-head">
+        <div>
+          <p class="eyebrow" id="runner-name"></p>
+          <h2 id="result-title">Your year, in a story</h2>
+        </div>
+        <button type="button" id="replay" class="ghost">Replay story</button>
+      </div>
+      <div id="quick-stats" class="quick-stats"></div>
+      <p class="result-note">The full interactive story, share cards and runner type open when you press <strong>Replay story</strong>.</p>
+    </section>
+
+    <footer class="foot">
+      <p>Independent fan project, not affiliated with parkrun. Your barcode number is used only to fetch your public results page. Results are read in your browser; with the default proxy the proxy sees the request.</p>
+      <p>Source based on the open 5K Wrapped browser extension. Hosted on GitHub Pages.</p>
+    </footer>
+  </main>
+
+  <script src="js/parse.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

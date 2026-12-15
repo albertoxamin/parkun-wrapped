@@ -1,0 +1,6 @@
+# Cloudflare Pages config. Import this repo into Pages with no build command;
+# Cloudflare reads pages_build_output_dir from this file. The Pages Function in
+# functions/api/results.js is deployed with the site automatically.
+name = "parkrun-wrapped"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-15"

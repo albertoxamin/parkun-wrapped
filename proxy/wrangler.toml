@@ -1,0 +1,6 @@
+# Standalone Worker config (optional).
+# Deploy from the repo root with:
+#   npx wrangler deploy --config proxy/wrangler.toml
+name = "parkrun-wrapped-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-15"
