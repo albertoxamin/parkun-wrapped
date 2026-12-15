@@ -1,6 +1,11 @@
-# Cloudflare Pages config. Import this repo into Pages with no build command;
-# Cloudflare reads pages_build_output_dir from this file. The Pages Function in
-# functions/api/results.js is deployed with the site automatically.
+# Single Worker deployment: serves the static site and the results proxy.
+# Cloudflare's Git integration runs `npx wrangler deploy` from the repo root,
+# so this file is the only configuration needed.
 name = "parkrun-wrapped"
-pages_build_output_dir = "."
+main = "worker.js"
 compatibility_date = "2026-12-15"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = [ "/api/*" ]

@@ -1,0 +1,9 @@
+.git
+.gitignore
+.assetsignore
+node_modules
+proxy
+functions
+worker.js
+wrangler.toml
+README.md

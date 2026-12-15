@@ -4,26 +4,29 @@ A static website that turns a runner's public parkrun results into an interactiv
 
 Enter a barcode like `A9852695`, choose a country, and the site parses every result and plays the story: runs, distance, PBs, streaks, favourite course, age grades, milestones, runner type, quizzes, confetti and downloadable share cards. Parsing, stats and rendering all happen in the browser; nothing is stored on a server.
 
-## Deploy to Cloudflare Pages (recommended, one import)
+## Deploy to Cloudflare (recommended, one import)
+
+The repo is set up as a **single Worker with static assets**. Cloudflare's Git integration runs `npx wrangler deploy` from the repo root, and the root `wrangler.toml` is already valid for that command, so there is nothing to configure.
 
 1. Push this repo to GitHub.
-2. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git** and select the repo.
-3. Leave the **build command empty**. The build output directory comes from `wrangler.toml` (`pages_build_output_dir = "."`), so there is nothing else to configure.
-4. Deploy.
+2. In Cloudflare, go to **Workers & Pages → Create → Worker → Connect to Git** and select the repo.
+3. Leave the build command empty and deploy.
 
-That single import gives you both the site and the results proxy: the Pages Function at `functions/api/results.js` is bundled automatically, and the front end calls `/api/results?url=…` on its own origin. No API keys, no environment variables, no separate Worker.
+That one import deploys both the site and the results proxy. `worker.js` serves the static files through the `ASSETS` binding and handles `/api/results?url=…`, which the front end calls automatically. `.assetsignore` keeps repository-only files (Worker code, config, README) out of the uploaded assets.
 
-For a local preview: `npx wrangler pages dev .`
+For a local preview: `npx wrangler dev`.
 
-## Optional: standalone Worker instead
+The `functions/api/results.js` file is also included for classic Pages deployments, where it is bundled automatically as a Pages Function serving the same endpoint. It is not used by the single-Worker setup above and is excluded from uploaded assets by `.assetsignore`.
 
-If you prefer a separate Worker (for example to use the proxy from another site), deploy the included config with one command from the repo root:
+## Optional: standalone proxy Worker
+
+If you want only the proxy (for example to use from another site), deploy it separately with one command from the repo root:
 
 ```sh
 npx wrangler deploy --config proxy/wrangler.toml
 ```
 
-Then paste the Worker URL into **Advanced options → Results proxy URL** on the site. The Worker and the Pages Function share the same handler (`proxy/handler.js`), so they behave identically. The Worker only allows HTTPS requests to parkrun domains and cannot be used as an open proxy.
+Then paste the Worker URL into **Advanced options → Results proxy URL** on the site. The standalone Worker and the built-in endpoint share `proxy/handler.js`, so they behave identically. The handler only allows HTTPS requests to parkrun domains and cannot be used as an open proxy.
 
 Both fit the free Cloudflare plan: 100,000 requests/day and no charge for outbound fetches. The proxy sends a normal browser User-Agent, which parkrun needs to serve results. If parkrun ever shows a human-verification page, use the offline option below.
 
@@ -43,9 +46,10 @@ Save your own `parkrunner/<id>/all/` results page and pick it in **Advanced opti
 - `js/stats.js` - computes yearly stats and the runner type.
 - `js/story.js` - renders the animated story and share cards.
 - `js/app.js` - form handling, proxy selection and story launch.
-- `functions/api/results.js` - Cloudflare Pages Function serving `/api/results`.
+- `worker.js` + `wrangler.toml` - single-Worker deployment serving site and proxy.
+- `functions/api/results.js` - Pages Function for classic Pages deployments.
 - `proxy/handler.js` - shared proxy logic.
-- `proxy/worker.js` + `proxy/wrangler.toml` - optional standalone Worker.
+- `proxy/worker.js` + `proxy/wrangler.toml` - optional standalone proxy Worker.
 
 ## Disclaimer
 
